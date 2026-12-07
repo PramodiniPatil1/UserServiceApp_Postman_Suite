@@ -1,0 +1,449 @@
+{
+  "info": {
+    "_postman_id": "bfb2f83e-44da-409c-8b52-0b60e1badff6",
+    "name": "UserServiceApp",
+    "description": "# About this collection\n\nThis collection helps you set up contract tests to ensure that two separate systems are compatible and can communicate with one another.\n\n## **Using the collection**\n\n**Step 1:** Send the sample requests and view the response and test results.\n\n**Step 2:** Replace the sample request URLs with your desired API endpoints.\n\n**Step 3:** Customize the tests in the \"Tests\" tab if needed. Don't forget to save your changes.\n\n### Resources\n\n[Scripting in Postman](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/)\n\n[Test script examples](https://learning.postman.com/docs/writing-scripts/script-references/test-examples/)\n\n[Postman Sandbox API reference](https://learning.postman.com/docs/sending-requests/grpc/postman-sandbox-api/#writing-assertions)\n\n[Using the Collection Runner](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/)\n\n[  \n](https://postman.postman.co/documentation/24552533-5bead607-0197-4e1d-87d4-3160bc7631c1?entity=&branch=&version=)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50115258",
+    "_collection_link": "https://go.postman.co/collection/50115258-bfb2f83e-44da-409c-8b52-0b60e1badff6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AddNewUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User created successfully\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "const res = pm.response.json();",
+              "const createdId = res.userId || (res.data && res.data.userId);",
+              "",
+              "pm.expect(createdId, \"Expected userId in POST response\").to.exist;",
+              "pm.collectionVariables.set(\"userId\", String(createdId));",
+              "",
+              "const email = pm.iterationData.get(\"userEmailId\");",
+              "if (email) {",
+              "    const idMap = JSON.parse(pm.collectionVariables.get(\"createdUserIdsByEmail\") || \"{}\");",
+              "    idMap[email] = createdId;",
+              "    pm.collectionVariables.set(\"createdUserIdsByEmail\", JSON.stringify(idMap));",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFirstName\": \"{{userFirstName}}\",\n  \"userLastName\": \"{{userLastName}}\",\n  \"userContactNumber\": \"{{userContactNumber}}\",\n  \"userEmailId\": \"{{userEmailId}}\",\n  \"userAddress\": {\n    \"plotNumber\": \"{{plotNumber}}\",\n    \"street\": \"{{street}}\",\n    \"state\": \"{{state}}\",\n    \"country\": \"{{country}}\",\n    \"zipCode\": \"{{zipCode}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/createusers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "createusers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetAllUser",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFirstName\": \"Pawann\",\n  \"userLastName\": \"Panditt\",\n  \"userContactNumber\": 1231231293,\n  \"userEmailId\": \"pawanPan1234@gmail.com\",\n  \"userAddress\": {\n    \"plotNumber\": \"pl-12\",\n    \"street\": \"NorthStreet\",\n    \"state\": \"Delhi\",\n    \"country\": \"India\",\n    \"zipCode\": 110001\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UserByuserId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"GET by userId returns 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Fetched user matches expected ID and CSV row\", function () {\r",
+              "    const body = pm.response.json();\r",
+              "    const expectedId = Number(pm.collectionVariables.get(\"userId\"));\r",
+              "    const expectedFirstName = pm.iterationData.get(\"userFirstName\");\r",
+              "    const expectedEmail = pm.iterationData.get(\"userEmailId\");\r",
+              "\r",
+              "    pm.expect(Number(body.userId)).to.eql(expectedId);\r",
+              "    if (expectedFirstName) {\r",
+              "        pm.expect(body.userFirstName).to.eql(expectedFirstName);\r",
+              "    }\r",
+              "    if (expectedEmail) {\r",
+              "        pm.expect(body.userEmailId).to.eql(expectedEmail);\r",
+              "    }\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "John.Matthew@gmail.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "NumpyUSapp@123",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetbyUserbyuserFirstName",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Returned user matches CSV row\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const expectedFirstName = pm.iterationData.get(\"userFirstName\");",
+              "    const expectedEmail = pm.iterationData.get(\"userEmailId\");",
+              "",
+              "    pm.expect(responseData).to.be.an(\"array\").that.is.not.empty;",
+              "    const matchedUser = responseData.find(u => u.userEmailId === expectedEmail);",
+              "    pm.expect(matchedUser, `Expected user with email ${expectedEmail}`).to.not.be.undefined;",
+              "    pm.expect(matchedUser.userFirstName).to.eql(expectedFirstName);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/username/{{userFirstName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "username",
+            "{{userFirstName}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upadateuserfieldsbyuserid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"PUT updateuser returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Updated user fields match payload\", function () {",
+              "    const body = pm.response.json();",
+              "    const expectedFirstName = pm.iterationData.get(\"userFirstName\");",
+              "    const expectedEmail = pm.iterationData.get(\"userEmailId\");",
+              "",
+              "    if (expectedFirstName) {",
+              "        pm.expect(body.userFirstName).to.eql(expectedFirstName);",
+              "    }",
+              "    if (expectedEmail) {",
+              "        pm.expect(body.userEmailId).to.eql(expectedEmail);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFirstName\": \"{{userFirstName}}\",\n  \"userLastName\": \"{{userLastName}}\",\n  \"userContactNumber\": \"{{userContactNumber}}\",\n  \"userEmailId\": \"{{userEmailId}}\",\n  \"userAddress\": {\n    \"plotNumber\": \"{{plotNumber}}\",\n    \"street\": \"{{street}}\",\n    \"state\": \"{{state}}\",\n    \"country\": \"{{country}}\",\n    \"zipCode\": \"{{zipCode}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/updateuser/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "updateuser",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpadateUserByuserId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"PATCH status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains updated user ID\", function () {",
+              "    const res = pm.response.json();",
+              "    const returnedId = res.userId ?? res.userid;",
+              "    pm.expect(String(returnedId)).to.eql(String(pm.collectionVariables.get(\"userId\")));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFirstName\": \"{{userFirstName}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/updateuserfields/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "updateuserfields",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "DeletebyuserId",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deleteuser/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deleteuser",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeletebyUsername",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User deleted successfully (200 OK)\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "DELETE {{baseUrl}}/deleteuser/username/:userFirstName.",
+          "host": [
+            "DELETE {{baseUrl}}"
+          ],
+          "path": [
+            "deleteuser",
+            "username",
+            ":userFirstName."
+          ],
+          "variable": [
+            {
+              "key": "userFirstName",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "NumpyUSapp@123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "John.Matthew@gmail.com",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://postman-echo.com"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "createdUserIdsByEmail",
+      "value": ""
+    }
+  ]
+}

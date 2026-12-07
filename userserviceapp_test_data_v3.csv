@@ -1,0 +1,6 @@
+userFirstName,userLastName,userContactNumber,userEmailId,plotNumber,street,state,country,zipCode
+VihaanAlpha,JoshiTest,9876543101,vihaan.alpha3101@example.com,pl-401,BirchStreet,Georgia,USA,30269
+AnanyaBeta,KulkarniTest,9876543102,ananya.beta3102@example.com,pl-402,WillowStreet,Georgia,USA,30269
+KabirGamma,DesaiTest,9876543103,kabir.gamma3103@example.com,pl-403,AspenStreet,Georgia,USA,30269
+DiyaDelta,IyerTest,9876543104,diya.delta3104@example.com,pl-404,SpruceStreet,Georgia,USA,30269
+AdvaitEpsilon,ReddyTest,9876543105,advait.epsilon3105@example.com,pl-405,HickoryStreet,Georgia,USA,30269
