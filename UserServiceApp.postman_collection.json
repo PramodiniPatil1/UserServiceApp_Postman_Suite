@@ -335,6 +335,66 @@
       "response": []
     },
     {
+      "name": "AddNewUser Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User created successfully\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "const res = pm.response.json();",
+              "const createdId = res.userId || (res.data && res.data.userId);",
+              "",
+              "pm.expect(createdId, \"Expected userId in POST response\").to.exist;",
+              "pm.collectionVariables.set(\"userId\", String(createdId));",
+              "",
+              "const email = pm.iterationData.get(\"userEmailId\");",
+              "if (email) {",
+              "    const idMap = JSON.parse(pm.collectionVariables.get(\"createdUserIdsByEmail\") || \"{}\");",
+              "    idMap[email] = createdId;",
+              "    pm.collectionVariables.set(\"createdUserIdsByEmail\", JSON.stringify(idMap));",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFirstName\": \"{{userFirstName}}\",\n  \"userLastName\": \"{{userLastName}}\",\n  \"userContactNumber\": \"{{userContactNumber}}\",\n  \"userEmailId\": \"{{userEmailId}}\",\n  \"userAddress\": {\n    \"plotNumber\": \"{{plotNumber}}\",\n    \"street\": \"{{street}}\",\n    \"state\": \"{{state}}\",\n    \"country\": \"{{country}}\",\n    \"zipCode\": \"{{zipCode}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/createusers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "createusers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "DeletebyUsername",
       "event": [
         {
@@ -365,20 +425,14 @@
           "raw": ""
         },
         "url": {
-          "raw": "DELETE {{baseUrl}}/deleteuser/username/:userFirstName.",
+          "raw": "{{baseUrl}}/deleteuser/username/{{userFirstName}}",
           "host": [
-            "DELETE {{baseUrl}}"
+            "{{baseUrl}}"
           ],
           "path": [
             "deleteuser",
             "username",
-            ":userFirstName."
-          ],
-          "variable": [
-            {
-              "key": "userFirstName",
-              "value": ""
-            }
+            "{{userFirstName}}"
           ]
         }
       },
