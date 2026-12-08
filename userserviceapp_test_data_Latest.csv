@@ -1,0 +1,10 @@
+Scenarios,userFirstName,userLastName,userContactNumber,userEmailId,plotNumber,street,state,country,zipCode,updatedFirstName,updatedLastName,updatedContactNumber,updatedEmailId,invalidUserId,invalidFirstName,expectedPostStatus,expectedGetByIdStatus,expectedGetByNameStatus,expectedPatchStatus,expectedPutStatus,expectedDeleteByIdStatus,expectedDeleteByNameStatus
+Positive,VihaanAlpha,JoshiTest,9876543101,vihaan.alpha3101@example.com,pl-401,BirchStreet,Georgia,USA,30269,VihaanAlphaa,JoshiTestt,9976543101,vihaan.alpha3101@example.com,,,201,200,200,200,200,200,404
+Positive,AnanyaBeta,KulkarniTest,9876543102,ananya.beta3102@example.com,pl-402,WillowStreet,Georgia,USA,30269,AnanyaBetaa,KulkarniTestt,9976543102,ananya.beta3102@example.com,,,201,200,200,200,200,200,404
+Positive,KabirGamma,DesaiTest,9876543103,kabir.gamma3103@example.com,pl-403,AspenStreet,Georgia,USA,30269,KabirGammaa,DesaiTestt,9876543103,kabir.gamma3103@example.com,,,201,200,200,200,200,200,404
+Positive,DiyaDelta,IyerTest,9876543104,diya.delta3104@example.com,pl-404,SpruceStreet,Georgia,USA,30269,DiyaDeltaa,IyerTestt,9976543104,diya.delta3104@example.com,,,201,200,200,200,200,200,404
+Positive,AdvaitEpsilon,ReddyTest,9876543105,advait.epsilon3105@example.com,pl-405,HickoryStreet,Georgia,USA,30269,AdvaitEpsilon,ReddyTest,9876543105,advait.epsilon3105@example.com,,,201,200,200,200,200,200,404
+Negative,,Verma,9876543230,,303,Pine Road,Georgia,USA,30269,UpdatedName,Verma,9876543231,verma.valid@example.com,999997,UnknownUser997,400,404,404,404,404,404,404
+Negative,KabirNeg,Joshi,123,invalid-email-format,404,Cedar Lane,Georgia,USA,30269,KabirPatch,JoshiPut,9876543241,kabir.valid@example.com,999996,UnknownUser996,400,404,404,404,404,404,404
+Negative,MeeraNeg,Nair,9876543250,meera.nair.neg05@example.com,505,Birch Drive,Georgia,USA,30269,MeeraPatch,NairPut,9876543251,meera.put05@example.com,999995,GhostUser995,201,404,404,404,404,404,404
+Negative,RohanNeg,Desai,9876543260,rohan.desai.neg06@example.com,606,Elm Court,Georgia,USA,30269,,DesaiPut,abc,bad-email-update,999994,GhostUser994,201,200,200,400,400,200,404

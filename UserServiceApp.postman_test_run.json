@@ -1,0 +1,637 @@
+{
+	"id": "0330d409-5543-4262-b3e0-a54803cfe125",
+	"name": "UserServiceApp",
+	"timestamp": "2026-12-08T19:52:29.437Z",
+	"collection_id": "50115258-bfb2f83e-44da-409c-8b52-0b60e1badff6",
+	"folder_id": 0,
+	"environment_id": "50115258-9dde9ad1-e441-45fe-b7c5-0b0dd30a5737",
+	"totalPass": 93,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-08T19:52:23.541Z",
+	"totalFail": 24,
+	"results": [
+		{
+			"id": "14821f7b-8955-417c-9651-82b706e1744e",
+			"name": "AddNewUser",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/createusers",
+			"time": 36,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"[POST Create User] POST status code is 201": false,
+				"[POST Create User] Error response body is returned": true
+			},
+			"testPassFailCounts": {
+				"[POST Create User] POST status code is 201": {
+					"pass": 0,
+					"fail": 1
+				},
+				"[POST Create User] Response contains valid userId": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[POST Create User] POST status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[POST Create User] Error response body is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				164,
+				43,
+				43,
+				42,
+				231,
+				42,
+				38,
+				38,
+				36
+			],
+			"allTests": [
+				{
+					"[POST Create User] POST status code is 201": true,
+					"[POST Create User] Response contains valid userId": true
+				},
+				{
+					"[POST Create User] POST status code is 201": true,
+					"[POST Create User] Response contains valid userId": true
+				},
+				{
+					"[POST Create User] POST status code is 201": true,
+					"[POST Create User] Response contains valid userId": true
+				},
+				{
+					"[POST Create User] POST status code is 201": true,
+					"[POST Create User] Response contains valid userId": true
+				},
+				{
+					"[POST Create User] POST status code is 201": true,
+					"[POST Create User] Response contains valid userId": true
+				},
+				{
+					"[POST Create User] POST status code is 400": true,
+					"[POST Create User] Error response body is returned": true
+				},
+				{
+					"[POST Create User] POST status code is 400": true,
+					"[POST Create User] Error response body is returned": true
+				},
+				{
+					"[POST Create User] POST status code is 201": false,
+					"[POST Create User] Error response body is returned": true
+				},
+				{
+					"[POST Create User] POST status code is 201": false,
+					"[POST Create User] Error response body is returned": true
+				}
+			]
+		},
+		{
+			"id": "784c4706-e70b-45e6-b413-a40683726cf8",
+			"name": "GetAllUser",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/users",
+			"time": 100,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				122,
+				95,
+				123,
+				112,
+				127,
+				114,
+				90,
+				97,
+				100
+			],
+			"allTests": [
+				{},
+				{},
+				{},
+				{},
+				{},
+				{},
+				{},
+				{},
+				{}
+			]
+		},
+		{
+			"id": "eeb15e14-3daf-41ca-8d03-32e11d8eceec",
+			"name": "UserByuserId",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/user/999994",
+			"time": 77,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"[GET By UserId] GET by userId status is 200": false,
+				"[GET By UserId] Error message returned for invalid userId": true
+			},
+			"testPassFailCounts": {
+				"[GET By UserId] GET by userId status is 200": {
+					"pass": 0,
+					"fail": 1
+				},
+				"[GET By UserId] Returned userId matches requested userId": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET By UserId] GET by userId status is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET By UserId] Error message returned for invalid userId": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				37,
+				32,
+				32,
+				43,
+				33,
+				32,
+				34,
+				31,
+				77
+			],
+			"allTests": [
+				{
+					"[GET By UserId] GET by userId status is 200": true,
+					"[GET By UserId] Returned userId matches requested userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 200": true,
+					"[GET By UserId] Returned userId matches requested userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 200": true,
+					"[GET By UserId] Returned userId matches requested userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 200": true,
+					"[GET By UserId] Returned userId matches requested userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 200": true,
+					"[GET By UserId] Returned userId matches requested userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 404": true,
+					"[GET By UserId] Error message returned for invalid userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 404": true,
+					"[GET By UserId] Error message returned for invalid userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 404": true,
+					"[GET By UserId] Error message returned for invalid userId": true
+				},
+				{
+					"[GET By UserId] GET by userId status is 200": false,
+					"[GET By UserId] Error message returned for invalid userId": true
+				}
+			]
+		},
+		{
+			"id": "cc8e79cc-6044-4a38-a336-a9b50b0d93b6",
+			"name": "GetbyUserbyuserFirstName",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/users/username/RohanNeg",
+			"time": 35,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"[GET By FirstName] GET by firstName status is 200": false,
+				"[GET By FirstName] Error response returned for unknown firstName": true
+			},
+			"testPassFailCounts": {
+				"[GET By FirstName] GET by firstName status is 200": {
+					"pass": 0,
+					"fail": 1
+				},
+				"[GET By FirstName] Response contains matching userFirstName": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET By FirstName] GET by firstName status is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET By FirstName] Error response returned for unknown firstName": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				32,
+				36,
+				38,
+				40,
+				39,
+				102,
+				44,
+				38,
+				35
+			],
+			"allTests": [
+				{
+					"[GET By FirstName] GET by firstName status is 200": true,
+					"[GET By FirstName] Response contains matching userFirstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 200": true,
+					"[GET By FirstName] Response contains matching userFirstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 200": true,
+					"[GET By FirstName] Response contains matching userFirstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 200": true,
+					"[GET By FirstName] Response contains matching userFirstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 200": true,
+					"[GET By FirstName] Response contains matching userFirstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 404": true,
+					"[GET By FirstName] Error response returned for unknown firstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 404": true,
+					"[GET By FirstName] Error response returned for unknown firstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 404": true,
+					"[GET By FirstName] Error response returned for unknown firstName": true
+				},
+				{
+					"[GET By FirstName] GET by firstName status is 200": false,
+					"[GET By FirstName] Error response returned for unknown firstName": true
+				}
+			]
+		},
+		{
+			"id": "98f96f76-8d9c-4024-a7b5-f353b44ce7fd",
+			"name": "Upadateuserfieldsbyuserid",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/updateuser/999994",
+			"time": 33,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"[Negative] PUT status is 400": false,
+				"[Negative] PUT error response returned": true
+			},
+			"testPassFailCounts": {
+				"[Positive] PUT status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[Positive] Full user record updated": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[Negative] PUT status is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[Negative] PUT error response returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[Negative] PUT status is 400": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				47,
+				36,
+				42,
+				40,
+				45,
+				33,
+				41,
+				42,
+				33
+			],
+			"allTests": [
+				{
+					"[Positive] PUT status is 200": true,
+					"[Positive] Full user record updated": false
+				},
+				{
+					"[Positive] PUT status is 200": true,
+					"[Positive] Full user record updated": false
+				},
+				{
+					"[Positive] PUT status is 200": true,
+					"[Positive] Full user record updated": false
+				},
+				{
+					"[Positive] PUT status is 200": true,
+					"[Positive] Full user record updated": false
+				},
+				{
+					"[Positive] PUT status is 200": true,
+					"[Positive] Full user record updated": true
+				},
+				{
+					"[Negative] PUT status is 404": true,
+					"[Negative] PUT error response returned": true
+				},
+				{
+					"[Negative] PUT status is 404": true,
+					"[Negative] PUT error response returned": true
+				},
+				{
+					"[Negative] PUT status is 404": true,
+					"[Negative] PUT error response returned": true
+				},
+				{
+					"[Negative] PUT status is 400": false,
+					"[Negative] PUT error response returned": true
+				}
+			]
+		},
+		{
+			"id": "3e84d66d-2658-44d0-a20e-69558f157ee8",
+			"name": "UpadateUserByuserId",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/updateuserfields/999994",
+			"time": 36,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"[PUT Update User] PUT status is 400": false,
+				"[PUT Update User] PUT error response returned": true
+			},
+			"testPassFailCounts": {
+				"[PUT Update User] PUT status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[PUT Update User] PUT error response returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[PUT Update User] Full user record updated": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[PUT Update User] PUT status is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[PUT Update User] PUT status is 400": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				44,
+				43,
+				42,
+				34,
+				40,
+				38,
+				42,
+				36,
+				36
+			],
+			"allTests": [
+				{
+					"[PUT Update User] PUT status is 200": false,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 200": false,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 200": false,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 200": false,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 200": true,
+					"[PUT Update User] Full user record updated": true
+				},
+				{
+					"[PUT Update User] PUT status is 404": true,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 404": true,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 404": true,
+					"[PUT Update User] PUT error response returned": true
+				},
+				{
+					"[PUT Update User] PUT status is 400": false,
+					"[PUT Update User] PUT error response returned": true
+				}
+			]
+		},
+		{
+			"id": "4a2c6d51-6e19-49d9-8488-5af67c5ffb64",
+			"name": "DeletebyuserId",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/deleteuser/999994",
+			"time": 36,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"[DELETE By UserId] DELETE by userId status is 200": false,
+				"[DELETE By UserId] Response body is not empty": true
+			},
+			"testPassFailCounts": {
+				"[DELETE By UserId] DELETE by userId status is 200": {
+					"pass": 0,
+					"fail": 1
+				},
+				"[DELETE By UserId] Response body is not empty": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[DELETE By UserId] DELETE by userId status is 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				39,
+				40,
+				47,
+				43,
+				43,
+				39,
+				31,
+				32,
+				36
+			],
+			"allTests": [
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 404": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 404": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 404": true,
+					"[DELETE By UserId] Response body is not empty": true
+				},
+				{
+					"[DELETE By UserId] DELETE by userId status is 200": false,
+					"[DELETE By UserId] Response body is not empty": true
+				}
+			]
+		},
+		{
+			"id": "0dc28cb1-7c03-48db-964d-d328b351eabc",
+			"name": "DeletebyUsername",
+			"url": "https://userserviceapp-f5a54828541b.herokuapp.com/uap/deleteuser/username/RohanNeg",
+			"time": 35,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"User deleted successfully (200 OK)": false
+			},
+			"testPassFailCounts": {
+				"User deleted successfully (200 OK)": {
+					"pass": 0,
+					"fail": 9
+				}
+			},
+			"times": [
+				41,
+				35,
+				39,
+				34,
+				38,
+				34,
+				39,
+				42,
+				35
+			],
+			"allTests": [
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				},
+				{
+					"User deleted successfully (200 OK)": false
+				}
+			]
+		}
+	],
+	"count": 9,
+	"totalTime": 3813,
+	"collection": {
+		"requests": [
+			{
+				"id": "14821f7b-8955-417c-9651-82b706e1744e",
+				"method": "POST"
+			},
+			{
+				"id": "784c4706-e70b-45e6-b413-a40683726cf8",
+				"method": "GET"
+			},
+			{
+				"id": "eeb15e14-3daf-41ca-8d03-32e11d8eceec",
+				"method": "GET"
+			},
+			{
+				"id": "cc8e79cc-6044-4a38-a336-a9b50b0d93b6",
+				"method": "GET"
+			},
+			{
+				"id": "98f96f76-8d9c-4024-a7b5-f353b44ce7fd",
+				"method": "PUT"
+			},
+			{
+				"id": "3e84d66d-2658-44d0-a20e-69558f157ee8",
+				"method": "PATCH"
+			},
+			{
+				"id": "4a2c6d51-6e19-49d9-8488-5af67c5ffb64",
+				"method": "DELETE"
+			},
+			{
+				"id": "0dc28cb1-7c03-48db-964d-d328b351eabc",
+				"method": "DELETE"
+			}
+		]
+	}
+}
